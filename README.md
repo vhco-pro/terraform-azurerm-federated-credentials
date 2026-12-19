@@ -16,6 +16,8 @@ Run `scripts/verify.sh` with Terraform and the tools declared in [`.tool-version
 The script checks formatting, validation, generated documentation, lint rules, misconfigurations and a mocked provider test without connecting to an Azure backend.
 The focused OpenTofu module check uses synthetic provider data as well. A passing mock test verifies module behavior, while Azure service behavior requires a supported emulator or a real subscription test.
 
+Run `scripts/verify-emulator.sh` with Docker and the pinned Terraform version for API integration checks using [Floci AZ](https://github.com/floci-io/floci-az). The script applies the example, checks a no-change plan, changes the credential issuer, checks the refreshed state, and destroys the resources. It uses synthetic credentials and a disposable loopback emulator with local state. Actual Azure token exchange and workload behavior require a real subscription.
+
 The GitHub workflow verifies the source before publishing versioned releases.
 
 ## License
